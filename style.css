@@ -769,9 +769,10 @@ h4 { font-size: 1.25rem; }
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     grid-auto-rows: 250px;
     gap: 20px;
+    grid-auto-flow: dense; /* Fills empty grid spaces automatically */
 }
 
 .gallery-item {
@@ -781,8 +782,13 @@ h4 { font-size: 1.25rem; }
     cursor: pointer;
 }
 
-.gallery-item.wide {
-    grid-column: span 2;
+@media (min-width: 768px) {
+    .gallery-item.wide {
+        grid-column: span 2;
+    }
+    .gallery-item.tall {
+        grid-row: span 2;
+    }
 }
 
 .gallery-item img {
@@ -1145,15 +1151,27 @@ h4 { font-size: 1.25rem; }
     .hamburger { display: block; }
     .hamburger { color: var(--tmc-navy); }
     
-    .trust-container, .services-grid, .why-grid, .gallery-grid {
+    .trust-container, .services-grid, .why-grid {
         grid-template-columns: 1fr;
     }
-    .gallery-item.wide { grid-column: auto; }
     
     .hero-buttons { flex-direction: column; }
     .cta-buttons { flex-direction: column; }
     
     .location-box, .form-box { padding: 30px 20px; }
+
+    /* Mobile Spacing & Typography Tweaks */
+    .hero { padding: 100px 20px 40px; min-height: 85vh; }
+    .about, .services, .advanced-imaging, .why-us, .mission, .journey, .gallery, .location-contact, .final-cta {
+        padding: 60px 0;
+    }
+    .about-grid, .imaging-grid, .contact-grid { gap: 40px; }
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.75rem; }
+    .hero-buttons { display: flex; flex-direction: column; width: 100%; gap: 12px; }
+    .hero-buttons .btn { width: 100%; }
+    .mission-circle, .mission-circle-2 { display: none; /* Remove background clutter on small screens */ }
+    .branch-section { padding: 16px; }
 }
 
 @media (max-width: 480px) {
